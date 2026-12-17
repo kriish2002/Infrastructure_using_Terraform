@@ -1,0 +1,21 @@
+name: Terraform VNet validation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Validate VNet module offline
+        working-directory: Azurerm_Vnet
+        run: |
+          terraform fmt -check
+          terraform init -backend=false -input=false
+          terraform validate
