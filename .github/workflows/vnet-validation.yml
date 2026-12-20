@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        directory: [Azurerm_Vnet, Azurerm_Subnet]
+        directory: [Azurerm_Vnet, Azurerm_Subnet, Azurerm_Vnet_peering]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
