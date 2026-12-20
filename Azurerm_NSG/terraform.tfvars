@@ -1,8 +1,8 @@
 test_nsg = {
   web-nsg = {
-    network_security_group_name   = "check-nsg"
-    location                      = "east us"
-    resource_group_name           = "rg-check"
+    network_security_group_name = "check-nsg"
+    location                    = "east us"
+    resource_group_name         = "rg-check"
 
     rule = {
       http = {
