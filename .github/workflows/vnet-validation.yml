@@ -1,4 +1,4 @@
-name: Terraform VNet validation
+name: Terraform network validation
 on:
   pull_request:
   workflow_dispatch:
@@ -8,13 +8,17 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [Azurerm_Vnet, Azurerm_Subnet]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.9.8"
-      - name: Validate VNet module offline
-        working-directory: Azurerm_Vnet
+      - name: Validate networking configuration offline
+        working-directory: ${{ matrix.directory }}
         run: |
           terraform fmt -check
           terraform init -backend=false -input=false
