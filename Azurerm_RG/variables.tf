@@ -1,9 +1,15 @@
 variable "resource_group" {
-  description = "Name of the Azure resource group."
-  type        = string
+  description = "Resource groups keyed by logical name."
+  type = map(object({
+    name     = string
+    location = string
+  }))
 
   validation {
-    condition     = length(trimspace(var.resource_group)) > 0
-    error_message = "Resource group name must not be empty."
+    condition = alltrue([
+      for rg in values(var.resource_group) :
+      length(trimspace(rg.name)) > 0 && length(trimspace(rg.location)) > 0
+    ])
+    error_message = "Each resource group requires a name and location."
   }
 }
