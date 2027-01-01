@@ -15,4 +15,13 @@ variable "vnets" {
     ])
     error_message = "Each VNet must have at least one valid CIDR address range."
   }
+  validation {
+    condition = length(distinct([
+      for vnet in values(var.vnets) : jsonencode([
+        lower(trimspace(vnet.resource_group_name)),
+        lower(trimspace(vnet.name))
+      ])
+    ])) == length(var.vnets)
+    error_message = "Virtual network names must be unique within each resource group."
+  }
 }
